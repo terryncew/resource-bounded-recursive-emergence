@@ -1,0 +1,139 @@
+{
+  "arms": {
+    "direct_A_feed": {
+      "downstream_dissipation": 125.72324234286648,
+      "fuel_consumed": 0.0,
+      "net_B": 8.441986860655803,
+      "resolved_total_dissipation": 125.72324234286648,
+      "upstream_full": 0.0,
+      "upstream_standard_only": 0.0,
+      "upstream_transfer": 0,
+      "work_balance_error": -9.947598300641403e-14,
+      "y20": 7.733293778665287
+    },
+    "equal_volume": {
+      "downstream_dissipation": 361.5078486728958,
+      "fuel_consumed": 39.81121878466989,
+      "net_B": 34.61104960439718,
+      "resolved_total_dissipation": 3208.503105268515,
+      "upstream_full": 2846.995256595619,
+      "upstream_standard_only": 2144.7846954944084,
+      "upstream_transfer": 526.0,
+      "work_balance_error": 8.469669410260394e-12,
+      "y20": 0.046504300592955634
+    },
+    "fixed_port": {
+      "downstream_dissipation": 119.14810650854629,
+      "fuel_consumed": 24.04704454308301,
+      "net_B": 0.004613445436610537,
+      "resolved_total_dissipation": 2966.1433631041655,
+      "upstream_full": 2846.995256595619,
+      "upstream_standard_only": 2144.7846954944084,
+      "upstream_transfer": 526.0,
+      "work_balance_error": -7.105427357601002e-14,
+      "y20": 0.04886058862086265
+    },
+    "low_fuel": {
+      "downstream_dissipation": 29.844538773981178,
+      "fuel_consumed": 9.810012266542737,
+      "net_B": 0.003949310960278526,
+      "resolved_total_dissipation": 2876.8397953696003,
+      "upstream_full": 2846.995256595619,
+      "upstream_standard_only": 2144.7846954944084,
+      "upstream_transfer": 526.0,
+      "work_balance_error": 6.039613253960852e-13,
+      "y20": 0.04653659936702902
+    },
+    "low_low": {
+      "downstream_dissipation": 119.14810650854629,
+      "fuel_consumed": 24.04704454308301,
+      "net_B": 0.004613445436610537,
+      "resolved_total_dissipation": 121.80759794541208,
+      "upstream_full": 2.65949143686579,
+      "upstream_standard_only": 2.0035286389654736,
+      "upstream_transfer": 0.4913575084294919,
+      "work_balance_error": -7.105427357601002e-14,
+      "y20": 0.04886058862086265
+    },
+    "port_swap": {
+      "downstream_dissipation": 221.00651929063548,
+      "fuel_consumed": 39.83268820646605,
+      "net_B": 8.63870449815129,
+      "resolved_total_dissipation": 3068.0017758862546,
+      "upstream_full": 2846.995256595619,
+      "upstream_standard_only": 2144.7846954944084,
+      "upstream_transfer": 526.0,
+      "work_balance_error": 4.547473508864641e-12,
+      "y20": 7.7332941645605
+    },
+    "ready": {
+      "downstream_dissipation": 221.00651929063548,
+      "fuel_consumed": 39.83268820646605,
+      "net_B": 8.63870449815129,
+      "resolved_total_dissipation": 3068.0017758862546,
+      "upstream_full": 2846.995256595619,
+      "upstream_standard_only": 2144.7846954944084,
+      "upstream_transfer": 526.0,
+      "work_balance_error": 4.547473508864641e-12,
+      "y20": 7.7332941645605
+    },
+    "sever_at_0p7": {
+      "downstream_dissipation": 215.544881386521,
+      "fuel_consumed": 37.59693054832566,
+      "net_B": 8.347088406009988,
+      "resolved_total_dissipation": 3062.54013798214,
+      "upstream_full": 2846.995256595619,
+      "upstream_standard_only": 2144.7846954944084,
+      "upstream_transfer": 526.0,
+      "work_balance_error": 4.973799150320701e-12,
+      "y20": 7.733293735368497
+    },
+    "symmetric_ready": {
+      "downstream_dissipation": 221.0079377454144,
+      "fuel_consumed": 39.832688206489465,
+      "net_B": 8.63896656645809,
+      "resolved_total_dissipation": 3068.0031943410336,
+      "upstream_full": 2846.995256595619,
+      "upstream_standard_only": 2144.7846954944084,
+      "upstream_transfer": 526.0,
+      "work_balance_error": 4.519051799434237e-12,
+      "y20": 7.733294163708233
+    },
+    "symmetric_swapped": {
+      "downstream_dissipation": 221.0079377454144,
+      "fuel_consumed": 39.832688206489465,
+      "net_B": 8.63896656645809,
+      "resolved_total_dissipation": 3068.0031943410336,
+      "upstream_full": 2846.995256595619,
+      "upstream_standard_only": 2144.7846954944084,
+      "upstream_transfer": 526.0,
+      "work_balance_error": 4.519051799434237e-12,
+      "y20": 7.733294163708233
+    }
+  },
+  "checks": 205,
+  "exact_certificate": {
+    "a_free_endpoint_lower_bounds": [
+      23.227858576482646,
+      22.63866105442442
+    ],
+    "absolute_ignition_time_upper": 0.594293332952,
+    "control_net_B_upper": 0.0104,
+    "ready_net_B_lower": 3.39,
+    "riemann_upper": 0.494293332952,
+    "riemann_upper_exact": "61786666619/125000000000"
+  },
+  "finite_window": [
+    3,
+    10
+  ],
+  "output_ratio": 1872.5060514638014,
+  "preparation_time": 2.157428606362203,
+  "resolved_dissipation_ratio": 24.40282097974649,
+  "scope": "constructed deterministic model; no external physical experiment; direct-feed actuator/supply overhead excluded; numerical roots not phase boundaries",
+  "terminal_roots": {
+    "F0_y20_1": 13.843191848561245,
+    "eta_y20_1": 0.243771012093734,
+    "eta_y20_6": 0.030570046238950637
+  }
+}

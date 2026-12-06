@@ -1,0 +1,160 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,microtype,hyperref}
+\usepackage[font=small,labelfont=bf]{caption}
+\hypersetup{hidelinks,pdftitle={Resource-Bounded Recursive Emergence: Finite-Horizon Certification of Preparation-Dependent Transformations},pdfauthor={Terrynce White}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}
+\title{\textbf{Resource-Bounded Recursive Emergence:}\\[3pt] Finite-Horizon Certification of Preparation-Dependent Transformations\\[5pt]\large A reversible reaction-network example}
+\author{Terrynce White\\\small Independent researcher, San Ramon, California, USA}
+\date{December 5, 2026 --- revised preprint candidate (R2)}
+\begin{document}
+\maketitle
+\begin{abstract}
+A structure produced by an earlier process can change the transformations accessible in a later task without changing the underlying dynamical laws. We formulate a finite-horizon certificate separating bounded task accessibility, conditional readiness, formation cost and lifecycle expenditure. The certificate combines known probabilistic and resource-accounting ingredients rather than asserting a new microscopic law. A reversible mass-action cascade provides a quantitative witness: with identical initial inventory and fixed routing, a preformed high-activity catalyst enables a downstream concentration threshold that the low-activity comparator cannot reach. Rational bounds certify threshold crossing before time $0.5943$ and persistence through time $20$, including severance of catalytic transfer at time $0.7$. Numerical controls show that rerouting eliminates the separation and direct buffer delivery can achieve ignition without the upstream catalyst. Full-activity chemical work and resolved reaction dissipation are reported separately from unmodeled preparation and delivery costs. The results establish conditional, interface-dependent accessibility in a specified model, not spontaneous formation, universal efficiency, or a new physical interaction. Code and exact arithmetic checks accompany the manuscript.
+\end{abstract}
+
+\section{Question and relation to prior work}
+A reusable organization may change the cost, reliability or duration of a later operation. This is distinct from changing microscopic reachability without constraints. Constructor theory already treats repeated tasks and constructor maintenance explicitly \cite{deutsch}; resource theories provide a mathematical language for state and transformation costs \cite{coecke,regula,faist}. Our question is narrower: can a preparation-dependent task advantage be certified while accounting separately for its formation, reuse and the restrictions on the comparator? This is an operational use of the term \emph{recursive emergence}: a product of one process serves as a resource for another process. It does not assert that every structure forms spontaneously or that a useful structure maintains itself autonomously.
+
+We combine finite-horizon success bounds with a lifecycle cost constraint, and give an explicit chemical witness with an analytically bounded control and a rationally certified ignition trajectory. Prior work on the Schl\"ogl model already establishes bistability and its stochastic thermodynamics \cite{vellela,rao}; downstream load and its effects on modularity are established subjects of retroactivity theory \cite{delvecchio}. The contribution here is the particular combination of a task-level certificate and a controlled, reproducible worked example with explicit falsification by rerouting and alternative delivery. We make no claim to have invented resource theories, bistability, maximal coupling or elementary amortization.
+
+\section{Operational certificate}
+Let $P$ be a fixed dynamical model, $\Pi$ a declared class of policies, $\pi$ a preparation, $G$ a task-success event, and $C$ the nonnegative accumulated resource cost (possibly vector-valued). For a finite budget $b$ write
+\begin{equation}
+ p^*(\pi;b)=\sup_{\sigma\in\Pi}\Prb_{P,\pi,\sigma}(G,\ C\preceq b).
+\end{equation}
+For reliability $r\in(0,1]$, a strict task separation is $p^*(\pi_0;b)<r\le p^*(\pi_1;b)$. The preparations, permitted actions and costs must be specified; a separation relative to one policy class is not a separation relative to every class.
+
+\begin{proposition}[Compilation boundary]\label{prop:compile}
+If a deterministic preparation protocol takes $\pi_0$ to $\pi_1$ at cost $k\preceq b$, and $\Pi$ is closed under concatenation of that protocol with the admissible continuation, then $p^*(\pi_0;b)\ge p^*(\pi_1;b-k)$.
+\end{proposition}
+\begin{proof} Concatenate the preparation with each continuation feasible under $b-k$. The total cost is at most $b$. Take the supremum over continuations.\end{proof}
+A positive preparation cost can prevent a same-budget continuation even if preparation alone is affordable: in a three-state deterministic chain, a unit-cost preparation followed by a unit-cost task is infeasible at a unit task budget, while the prepared state can complete the task. A separate formation allowance or an altered interface can produce an advantage at a later task budget; it cannot evade accounting from a common origin. No universal necessity of lifecycle savings or of compression follows from Proposition~\ref{prop:compile}.
+
+\subsection{Certifying a baseline upper bound}
+For a finite controlled Markov model, let $q:X\to Z$ be a state partition, and let $P_a(x',y,c\mid x)$ be the joint transition, observation and cost kernel. Define the projected kernel $L_a(z',y,c\mid x)=\sum_{q(x')=z'}P_a(x',y,c\mid x)$. Suppose a reduced kernel $Q_a$ satisfies $d_{\TV}(L_a(\cdot\mid x),Q_a(\cdot\mid q(x)))\le\delta$ uniformly. For the same policy acting on projected, observable histories (including costs), maximal coupling at each step while histories agree gives, for horizon $h$,
+\begin{equation}\label{eq:tv}
+ d_{\TV}(\mathbb P_{P,h},\mathbb P_{Q,h})\le e_h:=1-(1-\delta)^h.
+\end{equation}
+Indeed the probability of remaining coupled is at least $(1-\delta)^h$. Randomized policies can share their action randomness while histories agree. The bound is sharp: an absorbing reduced state and a microscopic state leaking to a distinguishable absorbing state with probability $\delta$ each step attain equality. In the exact case $\delta=0$, fiber constancy is the usual strong lumpability condition for the enlarged alphabet \cite{kemeny,buchholz}. Equation~\eqref{eq:tv} bounds any event determined by the projected history, including a cumulative cost ceiling. If the same admissible policy class is optimized in both models, taking suprema preserves the $e_h$ bound. It does not cover policies with extra unprojected microscopic information, or non-Markovian memory omitted from the state.
+
+\begin{theorem}[Finite-horizon capability and reuse certificate]\label{thm:cert}
+Assume the baseline admits an upper bound $U_0$ on $p^*(\pi_0;b)$, and a prepared ready set $R$ admits a policy for each of $N$ invocations such that, uniformly over all reachable histories in $R$, task success within budget $b$ and return to $R$ have joint conditional probability at least $1-\eta_i$. Suppose preparation succeeds with probability at least $1-\alpha$, ending in $R$ upon success, with its failure and success costs bounded by $K$. Then:
+\begin{enumerate}
+\item For the first task starting in $R$, $U_0<r\le1-\eta_1$ certifies strict bounded accessibility. For an approximate quotient one may use $U_0=\min(1,p_Q^*(q_*\pi_0;b)+e_h)$ under the assumptions of Eq.~\eqref{eq:tv}.
+\item The probability of preparation followed by all $N$ successful ready-returning tasks is at least $(1-\alpha)\prod_{i=1}^N(1-\eta_i)$, without independent errors.
+\item For a specified additive scalar lifecycle cost, if each organized invocation costs at most $c_i+m_i$ including maintenance and failure-path costs, and an independently specified comparator costs $C_{0,N}$ for $N$ attempted invocations, then $K+\sum_i(c_i+m_i)\le C_{0,N}$ certifies a nonpositive expenditure difference. This compares costs, not equal delivered reliability; comparator success requirements must also be checked when claiming economic superiority.
+\end{enumerate}
+\end{theorem}
+\begin{proof} The first claim uses the upper and lower bounds on optimal success. For the second, condition on preparation success and the previous joint successes. They imply membership in $R$, so the probability chain rule gives the product bound. The third follows by adding the pathwise bounds.\end{proof}
+For constant $\eta\in(0,1)$, formation success $1-\alpha>0$, comparator cost $Nc_0$, and positive per-task net saving $s=c_0-c-m>0$, the sufficient lifecycle window for all-task reliability $r_L\le1-\alpha$ is
+\begin{equation}\label{eq:window}
+ N_{\min}=\left\lceil K/s\right\rceil,\qquad
+ N_{\max}=\left\lfloor\frac{\ln[r_L/(1-\alpha)]}{\ln(1-\eta)}\right\rfloor.
+\end{equation}
+Take $N\ge1$. If $s\le0$ and $K>0$, no finite $N$ satisfies the cost bound. If $N_{\min}>N_{\max}$, these certificates do not overlap; this is not an impossibility theorem unless the bounds are tight. For deterministic costs and exact conditional failure rates, the window is exact. For example, $K=16$, $s=6$, $\alpha=0$, $\eta=0.01$, $r_L=0.9$ yield $3\le N\le10$. Thus an individually beneficial capability may have no reliable and economical reuse horizon. This elementary composition is useful because it exposes the conditions that an alleged recursive mechanism must actually meet. Neither positivity of gross savings nor single-use success suffices.
+
+\section{A fixed-port reversible chemical witness}\label{sec:model}
+All quantities below are nondimensional model quantities; concentrations are activities in an ideal dilute model, and times use its specified rate units. The upstream cells obey the reversible Schl\"ogl reactions $A+2X\rightleftharpoons 3X$ and $B\rightleftharpoons X$, with forward/reverse coefficients $(3,0.6)$ and $(0.25,2.95)$, respectively. Reservoir activities $a=1.9$, $b=0.5$ yield
+\begin{equation}
+ \dot x=5.7x^2+0.125-0.6x^3-2.95x.
+\end{equation}
+Its stable roots are $x_{L,H}=(9\mp\sqrt{79\tfrac13})/2$ and its unstable root is $0.5$. An upstream high phase can be prepared in this model by externally raising the reservoir activity to $8$ until $x_H$ is reached, then restoring it to $1.9$. On $[x_L,x_H]$, the pulse drift $24x^2-0.6x^3-2.95x+0.125$ is bounded below by $18.6x^2-2.95x+0.125>0$ (negative discriminant). The preparation time is the integral of the reciprocal pulse drift over this interval, approximately $2.15743$. This is a controlled preparation, not spontaneous selection; the cost of that operation is not included in the following downstream task comparison.
+
+Use two upstream cells, each with volume equal to the buffer volume, maintained at their stable roots by chemostats. Their concentrations are parameters during the downstream calculation. Fuel $F$ and buffer $A$ participate in a reversible catalytic conversion $F+X_1\rightleftharpoons A+X_1$, with net flux $q=x_1(f-a/10)$. Buffer $A$ exchanges with a reservoir at activity $1.9$ and supplies a downstream Schl\"ogl cell of volume ratio $\eta$. With variables $a,f,y$ and fluxes
+\begin{align}
+ q&=x_1(f-a/10), & e&=1.9-a,\\
+ j&=3ay^2-0.6y^3, & g&=0.125-2.95y,
+\end{align}
+the coupled equations are
+\begin{equation}\label{eq:ode}
+ \dot a=q+e-\eta j,\quad \dot f=-q,\quad \dot y=j+g.
+\end{equation}
+Initially $(a,f,y)=(1.9,40,x_L)$ and $\eta=0.01$. Ready routing has $(x_1,x_2)=(x_H,x_L)$; fixed-port control has $(x_L,x_H)$. They possess the same total upstream inventory and initial free energy, and the same reservoir and initial fuel parameters, but not the same realized fuel consumption. Only $X_1$ is connected. The downstream task is reaching $y=6$ before time $0.7$ and maintaining $y\ge6$ until $20$. In both arms, no rerouting, external pulse or direct delivery is available within this task. This is a deterministic comparison under a fixed policy, not optimization over arbitrary interventions.
+
+\begin{proposition}[Certified threshold separation]\label{prop:ign}
+For Eq.~\eqref{eq:ode} and these preparations, the control satisfies $y(t)\le0.06$ for all $t\ge0$, whereas the Ready trajectory reaches $6$ before $t=0.5943$ and maintains $y\ge6$ thereafter, including if $q$ is set to zero at $t=0.7$. At $T=20$ the integrated net $B$ output per buffer volume $B(T)=\int_0^T\eta(2.95y-0.125)\,dt$ is at most $0.0104$ in the control and greater than $3.39$ in Ready (also for severance at $0.7$).
+\end{proposition}
+\begin{proof}
+Nonnegativity follows by checking the coordinate faces. Global existence follows from $\dot a+\dot f+\eta\dot y=e+\eta g\le1.9+0.125\eta$. For the control, $x_L<0.047$ and the box $[0,4]\times[0,40]\times[0,0.06]$ is positively invariant: at $a=4$ the derivative is at most $0.047\times40-2.1<0$ since $j\ge0$ there; at $f=40$, $q\ge0$; and at $y=0.06$ the derivative is bounded above by $12(0.06)^2-0.6(0.06)^3+0.125-2.95(0.06)<0$. The output upper bound follows by integration.
+
+For Ready, the region $a\ge1.5$, $f\ge0.15$, $y\ge0.045$ is invariant. At $a=1.5$, $q\ge0$ and the maximum of $j=4.5y^2-0.6y^3$ for $y\ge0$ is $37.5$, giving $\dot a\ge0.4-0.375>0$; at $f=0.15$, $\dot f\ge0$; at $y=0.045$, $\dot y>0$. The argument is unchanged after severance. At $y=6$, $\dot y\ge14.825>0$ in this region, so once attained the high threshold persists.
+
+It remains to prove ignition. While $y<6$, compare the $(a,f)$ dynamics with their solution at $\eta=0$. The free buffer solution is
+\begin{equation}
+ a_0(t)=1.9+\frac{39.81x_H}{r_f-r_s}(e^{-r_s t}-e^{-r_f t}),
+\end{equation}
+where $r_s,r_f>0$ are the ordered roots of $r^2-(1+1.1x_H)r+x_H=0$. With $M=\bigl(\begin{smallmatrix}-1-0.1x_H&x_H\\0.1x_H&-x_H\end{smallmatrix}\bigr)$, let $k(t)=(e^{Mt})_{11}$. A positive diagonal similarity makes $M$ symmetric negative definite; hence $k$ is a nonnegative weighted sum of decaying exponentials, with $k(0)=1$ and $k'\le0$. Variation of constants gives
+\begin{equation}
+ a(t)=a_0(t)-\eta\int_0^t k(t-s)j(s)\,ds.
+\end{equation}
+A signed $j$ cannot be bounded using only its cumulative integral. Instead write $j=\dot y-g$ and integrate by parts: $\int_0^t k(t-s)\dot y(s)ds=y(t)-k(t)y(0)+\int_0^t k'(t-s)y(s)ds\le y(t)$. As $-g\le17.575$ while $y<6$, the total subtraction is less than $0.185$ for $t\le0.7$.
+
+The difference of exponentials is unimodal on $[0.1,0.7]$, so its minimum there is at an endpoint. Exact rational exponential enclosures (Appendix~\ref{app:cert}) certify $a_0(0.1)>23.22$ and $a_0(0.7)>22.63$. Thus $a(t)>20$ on this interval until threshold crossing. Let $h(y)=60y^2-0.6y^3+0.125-2.95y$. It is positive and increasing on $[0.045,6]$. A rational upper sum certifies $\int_{0.045}^6dy/h(y)<0.4943$. Since $y(0.1)\ge0.045$, comparison with $\dot y\ge h(y)$ proves crossing before $0.1+0.4943=0.5943$. Finally, $y\ge6$ for $t\ge0.7$, and $y\ge0$ before then. Integrating yields $B(20)\ge0.01[17.575(19.3)-0.125(0.7)]>3.39$.
+\end{proof}
+The proposition supplies an explicit bounded task separation. It does not establish that maintaining the upstream structure is economical, that the preparation occurs without an external pulse, or that the downstream phase becomes a new reusable constructor. Those require further tests.
+
+\section{Controls and resource accounting}
+\begin{figure}[ht]
+ \centering\includegraphics[width=.94\linewidth]{cascade.pdf}
+ \caption{Numerical trajectories under specified routing, delivery and parameter controls (log concentration axis). The horizontal line is the task threshold $y=6$. The Ready and severed arms retain the high phase; an equal-volume downstream cell can cross the threshold transiently but fails the persistence requirement. The bound in Proposition~\ref{prop:ign} is independent of these numerical integrations.}
+\end{figure}
+The numerical calculations reproduce the fixed-port net-output ratio $1872.506$, but the stronger controls determine its interpretation (Table~\ref{tab:controls}). Port swap and symmetric routing eliminate preparation-dependent output separation under their respective identical effective coefficients. Replacing the upstream cells by externally prescribed direct delivery of $A$ at constant rate $39.832688$ for one time unit (zero initial fuel) produces high-phase ignition and similar output. Matching molar delivery is not equivalent to matching available free energy, controls or delivery apparatus. The equal-volume arm has high transient output but returns to the low phase; low initial fuel also fails the terminal threshold. The low/low preparation has the same port coefficient as the original fixed-port control but substantially lower maintenance cost, a necessary distinction for resource accounting.
+
+\begin{table}[ht]
+\centering\small
+\caption{Independent numerical controls at $T=20$. $B$ is per buffer volume; $W_{\rm up}$ uses full reservoir activities; $\Sigma_{\rm down}$ is resolved reaction dissipation (in $k_BT$ units). Costs omit preparation, routing changes, and any extra direct-feed actuator or supply overhead.}\label{tab:controls}
+\begin{tabular}{lrrrr}
+\toprule
+Arm & $y(20)$ & $B(20)$ & $W_{\rm up}$ & $\Sigma_{\rm down}$\\
+\midrule
+Ready & 7.73329 & 8.63870 & 2847.00 & 221.01\\
+Fixed port & 0.04886 & 0.00461 & 2847.00 & 119.15\\
+Swapped port & 7.73329 & 8.63870 & 2847.00 & 221.01\\
+Symmetric (either) & 7.73329 & 8.63897 & 2847.00 & 221.01\\
+Direct $A$ delivery & 7.73329 & 8.44199 & 0 & 125.72\\
+Low/low & 0.04886 & 0.00461 & 2.66 & 119.15\\
+Equal volume & 0.04650 & 34.61105 & 2847.00 & 361.51\\
+Low fuel & 0.04654 & 0.00395 & 2847.00 & 29.84\\
+Sever at $0.7$ & 7.73329 & 8.34709 & 2847.00 & 215.54\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For reference, numerical roots of the terminal readout $y(20)=6$ and $y(20)=1$ as functions of $\eta$ at $f(0)=40$ occur near $0.030570$ and $0.243771$; the root of $y(20)=1$ as a function of $f(0)$ at $\eta=0.01$ occurs near $13.843192$. These are finite-time numerical thresholds at fixed remaining parameters, not certified global boundaries or saddle-node bifurcations. No monotonicity claim over the entire parameter plane is made.
+
+\subsection{Thermodynamic bookkeeping}
+Choose standard chemical potentials in units of $k_BT$ as $\mu_X^0=\mu_Y^0=0$, $\mu_A^0=\ln5$, $\mu_F^0=\ln50$ and $\mu_B^0=\ln(0.25/2.95)$. Each resolved reversible reaction obeys local detailed balance with these potentials and ideal activities. For a pair of fluxes $(J^+,J^-)$, the dissipation rate in these units is $(J^+-J^-)\ln(J^+/J^-)$, scaled by reaction volume. The downstream sum includes $q,e,j,g$, with weights $1,1,\eta,\eta$. Using the ideal-solution Gibbs function $G=\sum V_i c_i(\mu_i^0+\ln c_i-1)$ gives $W_{\rm res}-\Delta G=\Sigma_{\rm down}$ \cite{rao}. Direct delivery adds $u(t)(\mu_A^0+\ln a(t))$ to $\dot W_{\rm res}$, corresponding to ideal reversible local delivery. This explicitly excludes the cost of generating and transporting the source or enforcing a prescribed flow; it must not be interpreted as an unconditional total-energy advantage.
+
+At a stationary upstream root the net conversion from reservoir $A$ to $B$ is $2.95x-0.125$. For two cells over time $20$, define $n=20\sum_{i=1}^2(2.95x_i-0.125)$. Then
+\begin{equation}
+ W_{\rm up}=n\left[\ln(5\cdot1.9)-\ln\big((0.25/2.95)\cdot0.5\big)\right].
+\end{equation}
+For high/low, $n=526$ and $W_{\rm up}=2846.995257$. Dropping concentration terms gives the partial bookkeeping value $2144.784695$, which is \emph{not} the full physical reservoir work. For low/low the corresponding values are $2.659491$ and $2.003529$. The resolved Ready expenditure $3068.001776$ is mostly upstream maintenance (about $92.8\%$). Under the ideal local delivery convention the corresponding direct-feed resolved dissipation is $125.723242$; the ratio of resolved expenditures is $24.40$, not an assertion about a complete physical delivery process. No lifecycle amortization of the chemical system is established here.
+
+\section{Scope, limitations and conclusion}
+The example distinguishes three claims that can otherwise be conflated: (i) an earlier preparation changes a later task's accessibility under specified constraints; (ii) it yields a repeatable advantage after costs and failures are included; (iii) its formation and maintenance occur autonomously. The first is demonstrated in a deterministic reversible kinetic model. The second has a conditional certificate but no demonstrated chemical lifecycle benefit in this example. The third is unresolved. In particular, deterministic high-phase persistence does not imply stochastic infinite-time protection at finite volume. The direct-feed and routing controls falsify any claim of unconditional organizational superiority. In the language of resource theories and retroactivity, the inherited catalyst and port are declared resources, not new laws. The results motivate testing sequences of formation and use under explicit costs and admissible controls. They do not derive spacetime, gravity, or other fundamental physics.
+
+\section*{Data availability and AI use}
+The companion archive contains this source, a standalone verification script, numerical results, a figure and a machine-readable checksum manifest. Exact inequalities are checked using rational arithmetic; numerical ODE results are tolerance-qualified and are not asserted to have portable byte-identical floating-point representations. No experimental chemical measurements were collected. The author conceived and directed the research. Google Gemini (Neon) and OpenAI GPT tools assisted in formalization, code generation, simulation, drafting, adversarial review and revision. AI-generated review and computational reproduction are not human peer review. The author is responsible for reviewing and approving all material before public release. No human peer-review or journal acceptance is claimed.
+
+\appendix
+\section{Reproduction of the rational certificate}\label{app:cert}
+The script \texttt{code/verify.py} encloses $x_H$ in $(8.95,8.96)$ by evaluating $x^2-9x+5/12$ at rational endpoints; evaluating the characteristic polynomial at endpoints and using its affine dependence on $x_H$ encloses $r_s\in(0.89,0.91)$ and $r_f\in(9.94,9.96)$. For rational $0\le z<42$, let $S_{40}(z)=\sum_{k=0}^{40}z^k/k!$. The positive remainder is bounded by $(z^{41}/41!)/(1-z/42)$, giving rational upper and lower bounds for $e^{-z}$ by reciprocation. Substituting the worst-case root and coefficient bounds gives endpoint lower enclosures $23.2278585$ and $22.6386610$. The lower-face and high-threshold signs are also checked as rational inequalities. Since $h'(y)=120y-1.8y^2-2.95$ is concave and positive at both endpoints of $[0.045,6]$, $1/h$ is decreasing. Use 1000 equal intervals of width $d=(6-0.045)/1000$. Round each term $d/h(0.045+id)$ upwards to a multiple of $10^{-12}$; the exact sum of these rounded terms is $61786666619/125000000000=0.494293332952<0.4943$. This is a strict rational upper bound, not an ODE solver error estimate. For the numerical controls, the same script independently integrates resolved reaction dissipation and reservoir work and checks their balance, splits prescribed feed and severance at known discontinuities, and checks tolerance convergence for the main comparison.
+
+\begin{thebibliography}{99}
+\bibitem{deutsch} D. Deutsch and C. Marletto, Constructor theory of information, Proc. R. Soc. A \textbf{471}, 20140540 (2015), \href{https://doi.org/10.1098/rspa.2014.0540}{doi:10.1098/rspa.2014.0540}.
+\bibitem{coecke} B. Coecke, T. Fritz, and R. W. Spekkens, A mathematical theory of resources, Inf. Comput. \textbf{250}, 59--86 (2016), \href{https://doi.org/10.1016/j.ic.2016.02.008}{doi:10.1016/j.ic.2016.02.008}.
+\bibitem{regula} R. Takagi, B. Regula, and M. M. Wilde, One-shot yield-cost relations in general quantum resource theories, PRX Quantum \textbf{3}, 010348 (2022), \href{https://doi.org/10.1103/PRXQuantum.3.010348}{doi:10.1103/PRXQuantum.3.010348}.
+\bibitem{faist} P. Faist, M. Berta, and F. Brand\~ao, Thermodynamic capacity of quantum processes, Phys. Rev. Lett. \textbf{122}, 200601 (2019), \href{https://doi.org/10.1103/PhysRevLett.122.200601}{doi:10.1103/PhysRevLett.122.200601}.
+\bibitem{vellela} M. Vellela and H. Qian, Stochastic dynamics and non-equilibrium thermodynamics of a bistable chemical system: the Schl\"ogl model revisited, J. R. Soc. Interface \textbf{6}, 925--940 (2009), \href{https://doi.org/10.1098/rsif.2008.0476}{doi:10.1098/rsif.2008.0476}.
+\bibitem{rao} R. Rao and M. Esposito, Nonequilibrium thermodynamics of chemical reaction networks: Wisdom from stochastic thermodynamics, Phys. Rev. X \textbf{6}, 041064 (2016), \href{https://doi.org/10.1103/PhysRevX.6.041064}{doi:10.1103/PhysRevX.6.041064}.
+\bibitem{delvecchio} D. Del Vecchio, A. J. Ninfa, and E. D. Sontag, Modular cell biology: Retroactivity and insulation, Mol. Syst. Biol. \textbf{4}, 161 (2008), \href{https://doi.org/10.1038/msb4100204}{doi:10.1038/msb4100204}.
+\bibitem{kemeny} J. G. Kemeny and J. L. Snell, \textit{Finite Markov Chains} (Van Nostrand, 1960).
+\bibitem{buchholz} P. Buchholz, Exact and ordinary lumpability in finite Markov chains, J. Appl. Probab. \textbf{31}, 59--75 (1994), \href{https://doi.org/10.2307/3215235}{doi:10.2307/3215235}.
+\end{thebibliography}
+\end{document}
