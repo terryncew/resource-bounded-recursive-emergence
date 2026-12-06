@@ -29,7 +29,9 @@ This is a preprint. It is not peer-reviewed. No journal acceptance is claimed.
 - `code/compare.py` — compares verification output against the reference.
 - `code/requirements.txt` — Python dependencies.
 - `data/verification.json` — reference verification output.
-- `SHA256SUMS` — checksum manifest for every file above.
+- `CITATION.cff` — citation metadata for the preprint (DOI 10.5281/zenodo.24884413).
+- `LICENSE` — MIT License for the verification software (`code/`).
+- `SHA256SUMS` — checksum manifest for every file in this repository.
 
 ## Reproduce
 
@@ -44,6 +46,10 @@ python code/compare.py reproduced.json reproduced_opt.json
 ```
 
 Expected: 205 executed checks including exact arithmetic, ODE solver success, work-balance, numerical control and convergence checks. This is not a count of independently proven theorems. The exact ignition bound is 61786666619/125000000000 + 1/10 < 0.5943. Floating-point numerical receipts may vary across architectures; the comparison script checks exact structural/rational entries and numerical agreement to tolerances. To regenerate the figure, run `python code/verify.py --plot` (this replaces cascade.pdf; do not do so before verifying the frozen manifest). Compile the source twice with `pdflatex -interaction=nonstopmode -halt-on-error Resource_Bounded_Recursive_Emergence.tex`.
+
+## Provenance
+
+The Zenodo archive `RESOURCE_BOUNDED_RECURSIVE_EMERGENCE_R2_PREPRINT_MIT_LICENCE_REV.zip` (SHA-256 `17adf5ecfb89fe4e4ac852fb7126e4fb914e2122a672722c0e440cea2935ebf1`, 406,777 B) contains the same manuscript, source, figure, code, data, and manifest files as this repository, byte for byte, with two differences: this repository's README was updated after deposit to add the DOI, citation, licences, and AI-use note, and this repository adds the MIT `LICENSE` file and `CITATION.cff`. `SHA256SUMS` here covers every file in this repository; the archive carries its own manifest for the files it contains.
 
 ## Licences
 
