@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: preprint
+title: "Resource-Bounded Recursive Emergence: Finite-Horizon Certification of Preparation-Dependent Transformations"
+authors:
+  - family-names: White
+    given-names: Terrynce
+    affiliation: "Independent researcher, San Ramon, California, USA"
+doi: 10.5281/zenodo.24884413
+version: 1.0
+date-released: 2026-12-06
+license: CC-BY-4.0
+url: "https://zenodo.org/records/24884413"
+repository-code: "https://github.com/terryncew/resource-bounded-recursive-emergence"
+abstract: "A finite-horizon certificate separating bounded task accessibility, conditional readiness, formation cost and lifecycle expenditure, with a reversible mass-action cascade as a quantitative witness. Preprint; not peer-reviewed."
