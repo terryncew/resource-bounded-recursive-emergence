@@ -1,6 +1,14 @@
 # Resource-Bounded Recursive Emergence
 
-Finite-horizon certification of preparation-dependent transformations. A reversible reaction-network example.
+A process can create a structure that changes which tasks are possible
+later, without changing the underlying laws. This paper gives a
+finite-horizon certificate for that effect and an executable reversible
+reaction-network example: with the same initial inventory and fixed
+routing, a preformed high-activity catalyst enables a downstream
+threshold that the low-activity comparator does not reach. The controls
+identify exactly when that separation disappears.
+
+[Check the certificate and reproduce the model](#reproduce).
 
 **Preprint.** Terrynce White, independent researcher, San Ramon, California, USA.
 
@@ -49,7 +57,7 @@ Expected: 205 executed checks including exact arithmetic, ODE solver success, wo
 
 ## Provenance
 
-The Zenodo archive `RESOURCE_BOUNDED_RECURSIVE_EMERGENCE_R2_PREPRINT_MIT_LICENCE_REV.zip` (SHA-256 `17adf5ecfb89fe4e4ac852fb7126e4fb914e2122a672722c0e440cea2935ebf1`, 406,777 B) contains the same manuscript, source, figure, code, data, and manifest files as this repository, byte for byte, with two differences: this repository's README was updated after deposit to add the DOI, citation, licences, and AI-use note, and this repository adds the MIT `LICENSE` file and `CITATION.cff`. `SHA256SUMS` here covers every file in this repository; the archive carries its own manifest for the files it contains.
+The Zenodo archive `RESOURCE_BOUNDED_RECURSIVE_EMERGENCE_R2_PREPRINT_MIT_LICENCE_REV.zip` (SHA-256 `17adf5ecfb89fe4e4ac852fb7126e4fb914e2122a672722c0e440cea2935ebf1`, 406,777 B) contains the same manuscript, source, figure, code, data, and manifest files as this repository, byte for byte, with two differences: this repository's README was updated after deposit to add the DOI, citation, licences, AI-use note, and a plain-language overview, and this repository adds the MIT `LICENSE` file and `CITATION.cff`. `SHA256SUMS` here covers every file in this repository; the archive carries its own manifest for the files it contains.
 
 ## Licences
 
